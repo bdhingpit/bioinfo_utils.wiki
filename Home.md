@@ -12,7 +12,7 @@ Prints the non-matching IDs and LOCUS_TAGs in the 9th column of the GFF file.
 
 Usage:
 
-
+`gff_parser.py compare_id_and_loc_tags <GFF FILE>`
 
 2. `check_prod_name` - 
 3. `parse_col7` - 
