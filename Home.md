@@ -1,0 +1,19 @@
+# Description of Scripts
+
+#### `gff_parser.py`
+
+A custom script for parsing and inspecting GFF files.
+
+Subcommands:
+
+1. `compare_id_and_loc_tags`
+
+Prints the non-matching IDs and LOCUS_TAGs in the 9th column of the GFF file.
+
+Usage:
+
+
+
+2. `check_prod_name` - 
+3. `parse_col7` - 
+4. `add_prod_name_to_id` - 
