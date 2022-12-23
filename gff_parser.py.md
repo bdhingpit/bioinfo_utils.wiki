@@ -37,7 +37,7 @@ The headers below are just for clarity but the actual file MUST NOT contain any 
 <br>
 
 
-#### Locus Versus Attribute Map File
+#### Locus-Attribute Map File
 
 A tab-separated file that contains:
 
@@ -92,20 +92,19 @@ Example output:
 
 #### `check_prod_name`
 
-Description: 
+Given a file with a list of `locus_tags`, find the associated gene product names in the product name file.
 
-Usage:
+Inputs:
+* Product Name File - path to Product Name File
+* Identifier File - a tab-separated file containing the locus_tag (or whatever identifier)
+* Left Column Number - column number of the locus_tag (or whatever identifier) in the Product Name File
+* Right Column Number - 
 
 `gff_parser.py check_prod_name <GFF FILE>`
 
 
 
-3. `parse_col7` - 
-4. `add_prod_name_to_id` - 
-<br>
-
-
-#### parse_col7
+#### `parse_col7`
 
 If column 7 is formatted as +1 and -1 for forward and reverse strands, respectively, `parse_col7` can be used to transform this to + and - accordingly. Some tools (e.g. Geneious) do not accept +1 and -1 as values for column 7, thus, this subcommand was created.
 
@@ -146,12 +145,12 @@ Inputs:
 
 Usage:
 
-    $   ./gff_parser.py <GFF File> <Product Name File> <Output File Prefix>
+    $   ./gff_parser.py add_prod_name_to_id <GFF File> <Product Name File> <Output File Prefix>
 <br>
 
 Example:
 
-    $   ./gff_parser.py \
+    $   ./gff_parser.py add_prod_name_to_id \
     >   126305_modified_1_PARSE_COL7.gff \
     >   126305.assembled.product_names
     >   126305_modified_2
@@ -163,4 +162,31 @@ Example output:
 
 #### `add_attribute`
 
-This subcommands
+This subcommand does the following:
+1. Looks for rows in the GFF file with the locus_tags in the 1st column of the locus-attribute map file without the attribute class.
+2. Adds the attribute class label to the rows without it yet.
+3. Adds the attribute value found in the 2nd column of the locus-attribute map file to the GFF file.
+
+Inputs:
+* GFF File - path to GFF file
+* Locus-Attribute Map File - path to the locus-attribute map file
+* Attribute Class - Attribute class label to add/append
+* Output File Prefix - prefix of the output file to be generated
+<br>
+
+Usage:
+
+    $   ./gff_parser.py add_attribute <GFF File> <Locus-Attribute Map File> <Attribute Class> <Output File Prefix>
+<br>
+
+Example:
+
+    $   ./gff_parser.py add_attribute \
+    >   126305_modified_2_ID_w_PROD_NAME.gff \
+    >   126305.assembled.COG \
+    >   Annot_tag \
+    >   126305_modified_3
+<br>
+
+Example output:
+* `126305_modified_3_w_ADDED_ATTR.gff`
