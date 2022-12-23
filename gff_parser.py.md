@@ -28,26 +28,69 @@ A tab-separated file that contains:
 
 The headers below are just for clarity but the actual file MUST NOT contain any header. An example is shown below.
 
-| locus tags | gene product names | other details |
+| locus tags | gene product names | ... |
 |------------|--------------------|---------------|
-| Ga0186179_10000011 | pre-mRNA-processing factor 8 | KO:K12856 |
-| Ga0186179_10000031 | pre-mRNA-splicing helicase BRR2 | KO:K12854 |
-| Ga0186179_10570661 | hypothetical protein | Hypo-rule applied |
-| Ga0186179_10570911 | hypothetical protein | Hypo-rule applied |
+| Ga0186179_10000011 | pre-mRNA-processing factor 8 | ... |
+| Ga0186179_10000031 | pre-mRNA-splicing helicase BRR2 | ... |
+| Ga0186179_10570661 | hypothetical protein | ... |
+| Ga0186179_10570911 | hypothetical protein | ... |
+<br>
+
+
+#### Locus Versus Attribute Map File
+
+A tab-separated file that contains:
+
+* 1st column - locus tags; this should correspond to the `locus_tag` attribute found in the 9th column of the GFF file
+* 2nd column - Value of attribute to be added to column 9 of the GFF file
+* 3rd column and onward - information on these column(s) are ignored 
+
+The headers below are just for clarity but the actual file MUST NOT contain any header. An example is shown below.
+
+| locus tags | attribute value | ... |
+|------------|-----------------|-----|
+| Ga0186179_10000011 | COG5178 | ... |
+| Ga0186179_10000022 | COG4102 | ... |
+| Ga0186179_10000091 | COG5267 | ... |
+| Ga0186179_10000201 | COG1134 | ... |
+
 <br>
 
 
 ### Subcommands
 
-1. `compare_id_and_loc_tags`
+#### `compare_id_and_loc_tags`
 
-Description: Print the non-matching IDs and LOCUS_TAGs in the 9th column of the GFF file.
+Compares the `ID` and the `locus_tag` attributes of the GFF file and prints out the values and indices/row numbers that aren't matching. This subcommand was used to check if there was a correct correspondence between the `ID` and `locus_tag` attributes in the GFF files that we were working with.
+<br>
+
+Inputs:
+* GFF File - path to GFF file
+<br>
 
 Usage:
 
-`gff_parser.py compare_id_and_loc_tags <GFF FILE>`
+    gff_parser.py compare_id_and_loc_tags <GFF File>
+<br>
 
-2. `check_prod_name`
+
+Example:
+
+    gff_parser.py compare_id_and_loc_tags ./path/to/annotations.gff
+<br>
+
+Example output:
+
+|       | locus_tags | ids |
+|-------|------------|-----|
+| 3 | Ga0186368_1000032 | Ga0186368_1000033 |
+| 7 | Ga0186368_1000053 | Ga0186368_1000054 |
+| 14 | Ga0186368_1000112 | Ga0186368_1000113 |
+| 17 | Ga0186368_1000132 | Ga0186368_1000133 |
+<br>
+
+
+#### `check_prod_name`
 
 Description: 
 
@@ -59,7 +102,28 @@ Usage:
 
 3. `parse_col7` - 
 4. `add_prod_name_to_id` - 
+<br>
 
 
+#### parse_col7
 
-TO BE CONTINUED
+If column 7 is formatted as +1 and -1 for forward and reverse strands, respectively, `parse_col7` can be used to transform this to + and - accordingly. Some tools do not recognize +1 and -1 as acceptable values for column 7, thus, this subcommand was created.
+
+Inputs:
+* GFF File - path to GFF file
+* Output File Prefix - prefix of the output file to be generated
+<br>
+
+Usage:
+
+    gff_parser.py parse_col7 <GFF File> <Output File Prefix>
+<br>
+
+Example:
+
+    gff_parser.py parse_col7 ./path/to/annotations.gff modified_gff
+<br>
+
+Example output:
+
+* `modified_gff_PARSE_COL7.gff`
