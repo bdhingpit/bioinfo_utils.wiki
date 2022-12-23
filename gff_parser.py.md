@@ -70,13 +70,13 @@ Inputs:
 
 Usage:
 
-    gff_parser.py compare_id_and_loc_tags <GFF File>
+    $   ./gff_parser.py compare_id_and_loc_tags <GFF File>
 <br>
 
 
 Example:
 
-    gff_parser.py compare_id_and_loc_tags ./path/to/annotations.gff
+    $   ./gff_parser.py compare_id_and_loc_tags ./path/to/126305.assembled.gff
 <br>
 
 Example output:
@@ -107,7 +107,7 @@ Usage:
 
 #### parse_col7
 
-If column 7 is formatted as +1 and -1 for forward and reverse strands, respectively, `parse_col7` can be used to transform this to + and - accordingly. Some tools do not recognize +1 and -1 as acceptable values for column 7, thus, this subcommand was created.
+If column 7 is formatted as +1 and -1 for forward and reverse strands, respectively, `parse_col7` can be used to transform this to + and - accordingly. Some tools (e.g. Geneious) do not accept +1 and -1 as values for column 7, thus, this subcommand was created.
 
 Inputs:
 * GFF File - path to GFF file
@@ -116,14 +116,51 @@ Inputs:
 
 Usage:
 
-    gff_parser.py parse_col7 <GFF File> <Output File Prefix>
+    $   ./gff_parser.py parse_col7 <GFF File> <Output File Prefix>
 <br>
 
 Example:
 
-    gff_parser.py parse_col7 ./path/to/annotations.gff modified_gff
+    $   ./gff_parser.py parse_col7 ./path/to/126305.assembled.gff 126305_modified_1
 <br>
 
 Example output:
 
-* `modified_gff_PARSE_COL7.gff`
+* `126305_modified_1_PARSE_COL7.gff`
+<br>
+
+
+#### `add_prod_name_to_id`
+
+This subcommand primarily does two things:
+1. Appends to the value of the `locus_tag` attribute the associated gene product name found in the Product Name File (see above).
+2. Replaces the `ID` attribute class by class called `Name` and store the attribute value described in (1) in this new attribute class.
+
+This subcommand was created for the purpose of readability of the annotations once uploaded in the Geneious software.
+
+Inputs: 
+* GFF File - path to GFF file
+* Product Name File - path to the locus tag to gene product name mapping
+* Output File Prefix - prefix of the output file to be generated
+<br>
+
+Usage:
+
+    $   ./gff_parser.py <GFF File> <Product Name File> <Output File Prefix>
+<br>
+
+Example:
+
+    $   ./gff_parser.py \
+    >   126305_modified_1_PARSE_COL7.gff \
+    >   126305.assembled.product_names
+    >   126305_modified_2
+<br>
+
+Example output:
+* `126305_modified_2_ID_w_PROD_NAME.gff`
+
+
+#### `add_attribute`
+
+This subcommands
