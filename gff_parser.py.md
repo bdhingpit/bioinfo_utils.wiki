@@ -101,30 +101,50 @@ Inputs:
 * Right Column Number - 
 
 `gff_parser.py check_prod_name <GFF FILE>`
-<br>
+<br><br>
 
 #### `parse_col7`
 
 If column 7 is formatted as +1 and -1 for forward and reverse strands, respectively, `parse_col7` can be used to transform this to + and - accordingly. Some tools (e.g. Geneious) do not accept +1 and -1 as values for column 7, thus, this subcommand was created.
 
-Inputs:
+**Inputs**:
 * GFF File - path to GFF file
 * Output File Prefix - prefix of the output file to be generated
 <br>
 
-Usage:
+**Usage**:
 
     $   ./gff_parser.py parse_col7 <GFF File> <Output File Prefix>
 <br>
 
-Example:
+**Example**:
+
+Given the input GFF table below, you can convert column 7 (strand) of the GFF file from -1 and 1 to - and +, respectively, the command below.
+
+Input GFF:
+<br>
+
+| seqname | source | feature | start | end | score | strand | frame | attribute |
+|---------|--------|---------|-------|-----|-------|--------|-------|-----------|
+| Ga0186368_100002 | Prodigal | CDS | 1 | 2415 | . | 1 | 0 | locus_tag=Ga0186368_1000021 |
+| Ga0186368_100003 | Prodigal | CDS | 164 | 1738 | . | -1 | 0 | locus_tag=Ga0186368_1000031 |
+| Ga0186368_100004 | Prodigal | CDS | 81 | 2504 | . | -1 | 0 | locus_tag=Ga0186368_1000041 |
+<br>
+
+Command:
+<br>
 
     $   ./gff_parser.py parse_col7 ./path/to/126305.assembled.gff 126305_modified_1
 <br>
 
-Example output:
+Output GFF:
+<br>
 
-* `126305_modified_1_PARSE_COL7.gff`
+| seqname | source | feature | start | end | score | strand | frame | attribute |
+|---------|--------|---------|-------|-----|-------|--------|-------|-----------|
+| Ga0186368_100002 | Prodigal | CDS | 1 | 2415 | . | + | 0 | locus_tag=Ga0186368_1000021 |
+| Ga0186368_100003 | Prodigal | CDS | 164 | 1738 | . | - | 0 | locus_tag=Ga0186368_1000031 |
+| Ga0186368_100004 | Prodigal | CDS | 81 | 2504 | . | - | 0 | locus_tag=Ga0186368_1000041 |
 <br>
 
 
