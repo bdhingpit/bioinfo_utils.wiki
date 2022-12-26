@@ -64,29 +64,45 @@ The headers below are just for clarity but the actual file MUST NOT contain any 
 Compares the `ID` and the `locus_tag` attributes of the GFF file and prints out the values and indices/row numbers that aren't matching. This subcommand was used to check if there was a correct correspondence between the `ID` and `locus_tag` attributes in the GFF files that we were working with.
 <br>
 
-Inputs:
+**Inputs**:
 * GFF File - path to GFF file
 <br>
 
-Usage:
+**Usage**:
 
     $   ./gff_parser.py compare_id_and_loc_tags <GFF File>
 <br>
 
 
-Example:
+**Example**:
+
+Given the GFF below, you can find the entries in which the `ID` and `locus_tag` don't match.
 
     $   ./gff_parser.py compare_id_and_loc_tags ./path/to/126305.assembled.gff
 <br>
 
+Input GFF:
+
+| seqname | source | feature | start | end | score | strand | frame | attribute |
+|---------|--------|---------|-------|-----|-------|--------|-------|-----------|
+| Ga0186368_100001 | HMMER | rRNA | 1 | 2901 | . | - | . | ID=Ga0186368_100001.1;Name=23S rRNA. Bacterial LSU;Type=23S rRNA. Bacterial LSU;locus_tag=Ga0186368_1000011;product=23S rRNA. Bacterial LSU; |
+| Ga0186368_100002 | Prodigal | CDS | 1 | 2415 | . | + | 0 | ID=Ga0186368_100002.1;conf=99.99;gc_cont=0.624;locus_tag=Ga0186368_1000021;partial_gene=no start; |
+| Ga0186368_100003 | Prodigal | CDS | 164 | 1738 | . | - | 0 | ID=Ga0186368_100003.1;conf=99.99;gc_cont=0.655;locus_tag=Ga0186368_1000031; |
+| Ga0186368_100003 | Prodigal | CDS | 2115 | 2822 | . | + | 0 | ID=Ga0186368_100003.3;conf=90.78;gc_cont=0.590;locus_tag=Ga0186368_1000032; |
+| Ga0186368_100004 | Prodigal | CDS | 81 | 2504 | . | - | 0 | ID=Ga0186368_100004.1;conf=99.99;gc_cont=0.646;locus_tag=Ga0186368_1000041; |
+| Ga0186368_100005 | Prodigal | CDS | 1 | 276 | . | - | 0 | ID=Ga0186368_100005.1;conf=84.78;gc_cont=0.543;locus_tag=Ga0186368_1000051;partial_gene=no start; |
+| Ga0186368_100005 | Prodigal | CDS | 263 | 2494 | . | - | 0 | ID=Ga0186368_100005.2;conf=100.00;gc_cont=0.549;locus_tag=Ga0186368_1000052; |
+| Ga0186368_100005 | GeneMark | CDS | 2606 | 2701 | . | - | 0 | ID=Ga0186368_100005.4;locus_tag=Ga0186368_1000053; |
+<br> 
+
 Example output:
 
-|       | locus_tags | ids |
+In the printed output, the index starts counting from 0. Thus the values 3 and 7 actually refer to the 4th and 8th rows.
+
+| index | locus_tags | ids |
 |-------|------------|-----|
 | 3 | Ga0186368_1000032 | Ga0186368_1000033 |
 | 7 | Ga0186368_1000053 | Ga0186368_1000054 |
-| 14 | Ga0186368_1000112 | Ga0186368_1000113 |
-| 17 | Ga0186368_1000132 | Ga0186368_1000133 |
 <br>
 
 
@@ -126,9 +142,9 @@ Input GFF:
 
 | seqname | source | feature | start | end | score | strand | frame | attribute |
 |---------|--------|---------|-------|-----|-------|--------|-------|-----------|
-| Ga0186368_100002 | Prodigal | CDS | 1 | 2415 | . | 1 | 0 | locus_tag=Ga0186368_1000021 |
-| Ga0186368_100003 | Prodigal | CDS | 164 | 1738 | . | -1 | 0 | locus_tag=Ga0186368_1000031 |
-| Ga0186368_100004 | Prodigal | CDS | 81 | 2504 | . | -1 | 0 | locus_tag=Ga0186368_1000041 |
+| Ga0186368_100006 | Prodigal | CDS | 252 | 2462 | . | 1 | 0 | ID=Ga0186368_100006.1;conf=99.99;gc_cont=0.606;locus_tag=Ga0186368_1000061; |
+| Ga0186368_100020 | Prodigal | CDS | 1556 | 2377 | . | -1 | 0 | ID=Ga0186368_100020.3;conf=100.00;gc_cont=0.669;locus_tag=Ga0186368_1000202;partial_gene=no stop; |
+| Ga0186368_100021 | Prodigal | CDS | 69 | 2093 | . | -1 | 0 | ID=Ga0186368_100021.1;conf=99.99;gc_cont=0.606;locus_tag=Ga0186368_1000211; |
 <br>
 
 Command:
@@ -142,9 +158,9 @@ Output GFF:
 
 | seqname | source | feature | start | end | score | strand | frame | attribute |
 |---------|--------|---------|-------|-----|-------|--------|-------|-----------|
-| Ga0186368_100002 | Prodigal | CDS | 1 | 2415 | . | + | 0 | locus_tag=Ga0186368_1000021 |
-| Ga0186368_100003 | Prodigal | CDS | 164 | 1738 | . | - | 0 | locus_tag=Ga0186368_1000031 |
-| Ga0186368_100004 | Prodigal | CDS | 81 | 2504 | . | - | 0 | locus_tag=Ga0186368_1000041 |
+| Ga0186368_100006 | Prodigal | CDS | 252 | 2462 | . | + | 0 | ID=Ga0186368_100006.1;conf=99.99;gc_cont=0.606;locus_tag=Ga0186368_1000061; |
+| Ga0186368_100020 | Prodigal | CDS | 1556 | 2377 | . | - | 0 | ID=Ga0186368_100020.3;conf=100.00;gc_cont=0.669;locus_tag=Ga0186368_1000202;partial_gene=no stop; |
+| Ga0186368_100021 | Prodigal | CDS | 69 | 2093 | . | - | 0 | ID=Ga0186368_100021.1;conf=99.99;gc_cont=0.606;locus_tag=Ga0186368_1000211; |
 <br>
 
 
@@ -152,22 +168,44 @@ Output GFF:
 
 This subcommand primarily does two things:
 1. Appends to the value of the `locus_tag` attribute the associated gene product name found in the Product Name File (see above).
-2. Replaces the `ID` attribute class by class called `Name` and store the attribute value described in (1) in this new attribute class.
+2. Replaces the `ID` attribute class by class called `Name` and stores the attribute value described in (1) in this new attribute class.
 
 This subcommand was created for the purpose of readability of the annotations once uploaded in the Geneious software.
 
-Inputs: 
+**Inputs**: 
 * GFF File - path to GFF file
 * Product Name File - path to the locus tag to gene product name mapping
 * Output File Prefix - prefix of the output file to be generated
 <br>
 
-Usage:
+**Usage**:
 
     $   ./gff_parser.py add_prod_name_to_id <GFF File> <Product Name File> <Output File Prefix>
 <br>
 
-Example:
+**Example**:
+
+Given the GFF file and gene product name file below, you can include the gene name in the GFF attribute column as shown.
+
+Input GFF:
+<br>
+
+| seqname | source | feature | start | end | score | strand | frame | attribute |
+|---------|--------|---------|-------|-----|-------|--------|-------|-----------|
+| Ga0186368_100006 | Prodigal | CDS | 252 | 2462 | . | + | 0 | ID=Ga0186368_100006.1;conf=99.99;gc_cont=0.606;locus_tag=Ga0186368_1000061; |
+| Ga0186368_100020 | Prodigal | CDS | 1556 | 2377 | . | - | 0 | ID=Ga0186368_100020.3;conf=100.00;gc_cont=0.669;locus_tag=Ga0186368_1000202;partial_gene=no stop; |
+| Ga0186368_100021 | Prodigal | CDS | 69 | 2093 | . | - | 0 | ID=Ga0186368_100021.1;conf=99.99;gc_cont=0.606;locus_tag=Ga0186368_1000211; |
+<br>
+
+Input product name file:
+<br>
+
+| locus tag | gene product name | ... |
+|-----------|-----------|-----|
+| Ga0186368_1000061 | elongation factor G | ... |
+| Ga0186368_1000202 | solute carrier family 24 (sodium/potassium/calcium exchanger), member 2 | ... |
+| Ga0186368_1000211 | phospholipase A-2-activating protein | ... |
+<br>
 
     $   ./gff_parser.py add_prod_name_to_id \
     >   126305_modified_1_PARSE_COL7.gff \
@@ -175,8 +213,16 @@ Example:
     >   126305_modified_2
 <br>
 
-Example output:
-* `126305_modified_2_ID_w_PROD_NAME.gff`
+Output GFF:
+A file named: `126305_modified_2_ID_w_PROD_NAME.gff`
+<br>
+
+| seqname | source | feature | start | end | score | strand | frame | attribute |
+|---------|--------|---------|-------|-----|-------|--------|-------|-----------|
+| Ga0186368_100006 | Prodigal | CDS | 252 | 2462 | . | + | 0 | Name=Ga0186368_1000061_elongation factor G;conf=99.99;gc_cont=0.606;locus_tag=Ga0186368_1000061; |
+| Ga0186368_100020 | Prodigal | CDS | 1556 | 2377 | . | - | 0 | Name=Ga0186368_1000202_solute carrier family 24 (sodium/potassium/calcium exchanger), member 2;conf=100.00;gc_cont=0.669;locus_tag=Ga0186368_1000202;partial_gene=no stop; |
+| Ga0186368_100021 | Prodigal | CDS | 69 | 2093 | . | - | 0 | Name=Ga0186368_1000211_phospholipase A-2-activating protein;conf=99.99;gc_cont=0.606;locus_tag=Ga0186368_1000211; |
+<br>
 
 
 #### `add_attribute`
@@ -186,19 +232,38 @@ This subcommand does the following:
 2. Adds the attribute class label to the rows without it yet.
 3. Adds the attribute value found in the 2nd column of the locus-attribute map file to the GFF file.
 
-Inputs:
+**Inputs**:
 * GFF File - path to GFF file
 * Locus-Attribute Map File - path to the locus-attribute map file
 * Attribute Class - Attribute class label to add/append
 * Output File Prefix - prefix of the output file to be generated
 <br>
 
-Usage:
+**Usage**:
 
     $   ./gff_parser.py add_attribute <GFF File> <Locus-Attribute Map File> <Attribute Class> <Output File Prefix>
 <br>
 
-Example:
+**Example**:
+Given the following input files, you can add a new attribute class to the GFF file as demonstrated below.
+
+Input GFF:
+
+| seqname | source | feature | start | end | score | strand | frame | attribute |
+|---------|--------|---------|-------|-----|-------|--------|-------|-----------|
+| Ga0186368_100006 | Prodigal | CDS | 252 | 2462 | . | + | 0 | Name=Ga0186368_1000061_elongation factor G;conf=99.99;gc_cont=0.606;locus_tag=Ga0186368_1000061; |
+| Ga0186368_100020 | Prodigal | CDS | 1556 | 2377 | . | - | 0 | Name=Ga0186368_1000202_solute carrier family 24 (sodium/potassium/calcium exchanger), member 2;conf=100.00;gc_cont=0.669;locus_tag=Ga0186368_1000202;partial_gene=no stop; |
+| Ga0186368_100021 | Prodigal | CDS | 69 | 2093 | . | - | 0 | Name=Ga0186368_1000211_phospholipase A-2-activating protein;conf=99.99;gc_cont=0.606;locus_tag=Ga0186368_1000211; |
+<br>
+
+Input Locus-Attribute Map File:
+
+| locus tag | gene product name | ... |
+|-----------|-----------|-----|
+| Ga0186368_1000061 | COG0480 | ... |
+| Ga0186368_1000211 | COG0530 | ... |
+| Ga0186368_1000211 | COG2319 | ... |
+<br>
 
     $   ./gff_parser.py add_attribute \
     >   126305_modified_2_ID_w_PROD_NAME.gff \
@@ -207,5 +272,18 @@ Example:
     >   126305_modified_3
 <br>
 
-Example output:
-* `126305_modified_3_w_ADDED_ATTR.gff`
+Output GFF:
+
+A file named: `126305_modified_3_w_ADDED_ATTR.gff`. 
+
+The attribute class will only be added to entries in the GFF file with matches in the mapping file; since the Ga0186368_1000202 `locus_tag` do not correspond to any `locus_tag` in the mapping file, the attribute class will not be added to it. 
+
+For `locus_tags` in the mapping file that map to multiple attribute values, both values are appended to the GFF file. This is the case for the 3rd entry in the GFF file. The Ga0186368_1000211 `locus_tag` matches with two entries in the mapping file, thus, both attribute values are placed.
+<br>
+
+| seqname | source | feature | start | end | score | strand | frame | attribute |
+|---------|--------|---------|-------|-----|-------|--------|-------|-----------|
+| Ga0186368_100006 | Prodigal | CDS | 252 | 2462 | . | + | 0 | Name=Ga0186368_1000061_elongation factor G;conf=99.99;gc_cont=0.606;locus_tag=Ga0186368_1000061;Annot_tag=COG0480 |
+| Ga0186368_100020 | Prodigal | CDS | 1556 | 2377 | . | - | 0 | Name=Ga0186368_1000202_solute carrier family 24 (sodium/potassium/calcium exchanger), member 2;conf=100.00;gc_cont=0.669;locus_tag=Ga0186368_1000202;partial_gene=no stop; |
+| Ga0186368_100021 | Prodigal | CDS | 69 | 2093 | . | - | 0 | Name=Ga0186368_1000211_phospholipase A-2-activating protein;conf=99.99;gc_cont=0.606;locus_tag=Ga0186368_1000211;Annot_tag=COG0530,COG2319 |
+<br>
