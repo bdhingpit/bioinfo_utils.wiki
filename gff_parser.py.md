@@ -12,7 +12,7 @@ The GFF file is expected to contain the nine columns described <a href="https://
 
 Subcommand specific formatting
 
-* `parse_col7` - If column 7 is formatted as +1 or -1 and you need it formatted as + or - instead, use this subcommand.
+* `parse_col7` - If column 7 is formatted as 1 or -1 and you need it formatted as + or - instead, use this subcommand.
 * `add_prod_name_to_id` - Column 9 must contain an attribute named `locus_tag` and must start with the attribute `ID`
 * `add_attribute` - Column 9 must contain an attribute named `locus_tag`
 <br>
@@ -59,69 +59,9 @@ The headers below are just for clarity but the actual file MUST NOT contain any 
 
 ### Subcommands
 
-#### `compare_id_and_loc_tags`
-
-Compares the `ID` and the `locus_tag` attributes of the GFF file and prints out the values and indices/row numbers that aren't matching. This subcommand was used to check if there was a correct correspondence between the `ID` and `locus_tag` attributes in the GFF files that we were working with.
-<br>
-
-**Inputs**:
-* GFF File - path to GFF file
-<br>
-
-**Usage**:
-
-    $   ./gff_parser.py compare_id_and_loc_tags <GFF File>
-<br>
-
-
-**Example**:
-
-Given the GFF below, you can find the entries in which the `ID` and `locus_tag` don't match.
-
-    $   ./gff_parser.py compare_id_and_loc_tags ./path/to/126305.assembled.gff
-<br>
-
-Input GFF:
-
-| seqname | source | feature | start | end | score | strand | frame | attribute |
-|---------|--------|---------|-------|-----|-------|--------|-------|-----------|
-| Ga0186368_100001 | HMMER | rRNA | 1 | 2901 | . | - | . | ID=Ga0186368_100001.1;Name=23S rRNA. Bacterial LSU;Type=23S rRNA. Bacterial LSU;locus_tag=Ga0186368_1000011;product=23S rRNA. Bacterial LSU; |
-| Ga0186368_100002 | Prodigal | CDS | 1 | 2415 | . | + | 0 | ID=Ga0186368_100002.1;conf=99.99;gc_cont=0.624;locus_tag=Ga0186368_1000021;partial_gene=no start; |
-| Ga0186368_100003 | Prodigal | CDS | 164 | 1738 | . | - | 0 | ID=Ga0186368_100003.1;conf=99.99;gc_cont=0.655;locus_tag=Ga0186368_1000031; |
-| Ga0186368_100003 | Prodigal | CDS | 2115 | 2822 | . | + | 0 | ID=Ga0186368_100003.3;conf=90.78;gc_cont=0.590;locus_tag=Ga0186368_1000032; |
-| Ga0186368_100004 | Prodigal | CDS | 81 | 2504 | . | - | 0 | ID=Ga0186368_100004.1;conf=99.99;gc_cont=0.646;locus_tag=Ga0186368_1000041; |
-| Ga0186368_100005 | Prodigal | CDS | 1 | 276 | . | - | 0 | ID=Ga0186368_100005.1;conf=84.78;gc_cont=0.543;locus_tag=Ga0186368_1000051;partial_gene=no start; |
-| Ga0186368_100005 | Prodigal | CDS | 263 | 2494 | . | - | 0 | ID=Ga0186368_100005.2;conf=100.00;gc_cont=0.549;locus_tag=Ga0186368_1000052; |
-| Ga0186368_100005 | GeneMark | CDS | 2606 | 2701 | . | - | 0 | ID=Ga0186368_100005.4;locus_tag=Ga0186368_1000053; |
-<br> 
-
-Example output:
-
-In the printed output, the index starts counting from 0. Thus the values 3 and 7 actually refer to the 4th and 8th rows.
-
-| index | locus_tags | ids |
-|-------|------------|-----|
-| 3 | Ga0186368_1000032 | Ga0186368_1000033 |
-| 7 | Ga0186368_1000053 | Ga0186368_1000054 |
-<br>
-
-
-#### `check_prod_name`
-
-Given a file with a list of `locus_tags`, find the associated gene product names in the product name file.
-
-Inputs:
-* Product Name File - path to Product Name File
-* Identifier File - a tab-separated file containing the locus_tag (or whatever identifier)
-* Left Column Number - column number of the locus_tag (or whatever identifier) in the Product Name File
-* Right Column Number - 
-
-`gff_parser.py check_prod_name <GFF FILE>`
-<br><br>
-
 #### `parse_col7`
 
-If column 7 is formatted as +1 and -1 for forward and reverse strands, respectively, `parse_col7` can be used to transform this to + and - accordingly. Some tools (e.g. Geneious) do not accept +1 and -1 as values for column 7, thus, this subcommand was created.
+If column 7 is formatted as 1 and -1 for forward and reverse strands, respectively, `parse_col7` can be used to transform this to + and - accordingly. Some tools (e.g. Geneious) do not accept 1 and -1 as values for column 7, thus, this subcommand was created.
 
 **Inputs**:
 * GFF File - path to GFF file
@@ -135,7 +75,7 @@ If column 7 is formatted as +1 and -1 for forward and reverse strands, respectiv
 
 **Example**:
 
-Given the input GFF table below, you can convert column 7 (strand) of the GFF file from -1 and 1 to - and +, respectively, the command below.
+Given the input GFF table below, you can convert column 7 (strand) of the GFF file from -1 and 1 to - and +, respectively, using the command below.
 
 Input GFF:
 <br>
@@ -154,6 +94,8 @@ Command:
 <br>
 
 Output GFF:
+
+A file named: `126305_modified_1_PARSE_COL7.gff`
 <br>
 
 | seqname | source | feature | start | end | score | strand | frame | attribute |
@@ -207,6 +149,9 @@ Input product name file:
 | Ga0186368_1000211 | phospholipase A-2-activating protein | ... |
 <br>
 
+Command:
+<br>
+
     $   ./gff_parser.py add_prod_name_to_id \
     >   126305_modified_1_PARSE_COL7.gff \
     >   126305.assembled.product_names
@@ -228,9 +173,9 @@ A file named: `126305_modified_2_ID_w_PROD_NAME.gff`
 #### `add_attribute`
 
 This subcommand does the following:
-1. Looks for rows in the GFF file with the locus_tags in the 1st column of the locus-attribute map file without the attribute class.
-2. Adds the attribute class label to the rows without it yet.
-3. Adds the attribute value found in the 2nd column of the locus-attribute map file to the GFF file.
+1. Looks for rows in the GFF file whose `locus_tags` are present in the 1st column of the locus-attribute map file.
+2. Adds the attribute class label to the rows identified in (1) without it the attribute class yet.
+3. Adds the attribute value found in the 2nd column of the locus-attribute map file to the relevant rows in the GFF file.
 
 **Inputs**:
 * GFF File - path to GFF file
@@ -245,7 +190,8 @@ This subcommand does the following:
 <br>
 
 **Example**:
-Given the following input files, you can add a new attribute class to the GFF file as demonstrated below.
+
+Given the following input files, you can add a new attribute class (in this case, named `Annot_tag`) to the GFF file as demonstrated below.
 
 Input GFF:
 
@@ -263,6 +209,9 @@ Input Locus-Attribute Map File:
 | Ga0186368_1000061 | COG0480 | ... |
 | Ga0186368_1000211 | COG0530 | ... |
 | Ga0186368_1000211 | COG2319 | ... |
+<br>
+
+Command:
 <br>
 
     $   ./gff_parser.py add_attribute \
