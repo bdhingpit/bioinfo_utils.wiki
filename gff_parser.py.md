@@ -1,6 +1,6 @@
 ## `gff_parser.py`
 
-A custom script for parsing and inspecting GFF files. For some of the subcommands of this script, files are expected to be formatted in a specific manner. See the [File Format]() section below to know about these specifications.
+A custom script for parsing GFF files. For some of the subcommands of this script, files are expected to be formatted in a specific manner. See the [File Format](https://github.com/bdhingpit/bioinfo_utils/wiki/gff_parser.py#file-formats) section below to know about these specifications.
 <br><br>
 
 
