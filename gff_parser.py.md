@@ -181,6 +181,9 @@ This subcommand does the following:
 * GFF File - path to GFF file
 * Locus-Attribute Map File - path to the locus-attribute map file
 * Attribute Class - Attribute class label to add/append
+
+> _Note: Make sure that the attribute class name is long enough (e.g. KO_Attr, COG_class). If you set class names too short (e.g. KO, EC, COG), output files produced may be erroneous_
+
 * Output File Prefix - prefix of the output file to be generated
 <br>
 
